@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6f1">
+  <meta name="description" content="Нежная анимированная открытка ко Дню матери.">
+  <title>Мамочке — с любовью</title>
+  <style>
+    :root {
+      --ink: #654b4c;
+      --muted: #9c7776;
+      --rose: #d98e99;
+      --rose-dark: #bd6f7d;
+      --cream: #fffaf5;
+      --paper: #fffdf9;
+      --sage: #91a58a;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(245, 196, 194, .38), transparent 32%),
+        radial-gradient(ellipse at 88% 78%, rgba(192, 211, 184, .38), transparent 34%),
+        linear-gradient(135deg, #fff8f2 0%, #fff1ef 48%, #f8f6ed 100%);
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgba(202, 151, 145, .18);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    body::before { top: -190px; right: -100px; box-shadow: 0 0 0 22px rgba(255,255,255,.12), 0 0 0 48px rgba(202,151,145,.06); }
+    body::after { bottom: -210px; left: -110px; box-shadow: 0 0 0 24px rgba(255,255,255,.12), 0 0 0 52px rgba(145,165,138,.07); }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 34px 20px 24px;
+    }
+
+    .top-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      border: 1px solid rgba(190, 133, 134, .25);
+      border-radius: 999px;
+      background: rgba(255,255,255,.52);
+      color: #a87578;
+      font-size: 11px;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .top-note span { color: #d58e98; font-size: 14px; }
+
+    header { text-align: center; margin-top: 21px; z-index: 1; }
+    h1 {
+      margin: 0;
+      color: #815d5e;
+      font: 500 clamp(31px, 5vw, 48px)/1.13 Georgia, "Times New Roman", serif;
+      letter-spacing: -.025em;
+    }
+    .subtitle {
+      margin: 12px 0 0;
+      color: #a78380;
+      font: italic 16px/1.5 Georgia, "Times New Roman", serif;
+    }
+
+    .scene {
+      position: relative;
+      width: min(100%, 620px);
+      height: 500px;
+      margin-top: 8px;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+
+    .halo {
+      position: absolute;
+      width: min(78vw, 390px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.86) 0%, rgba(255,255,255,.34) 48%, transparent 72%);
+      filter: blur(2px);
+    }
+
+    .flower {
+      position: absolute;
+      z-index: 0;
+      user-select: none;
+      filter: drop-shadow(0 8px 10px rgba(123, 86, 75, .10));
+      animation: flowerFloat 5.5s ease-in-out infinite;
+    }
+    .flower.f1 { left: 7%; top: 24%; font-size: 48px; transform: rotate(-17deg); }
+    .flower.f2 { right: 8%; top: 19%; font-size: 39px; animation-delay: -1.6s; }
+    .flower.f3 { left: 14%; bottom: 12%; font-size: 31px; animation-delay: -2.7s; }
+    .flower.f4 { right: 13%; bottom: 10%; font-size: 47px; animation-delay: -3.2s; }
+    @keyframes flowerFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+    .envelope-wrap {
+      position: relative;
+      z-index: 2;
+      width: min(82vw, 390px);
+      height: 280px;
+      margin-top: 68px;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 24px 24px rgba(130, 91, 83, .16));
+    }
+
+    .letter {
+      position: absolute;
+      z-index: 2;
+      left: 5%;
+      bottom: 35px;
+      width: 90%;
+      min-height: 390px;
+      padding: 27px 25px 24px;
+      overflow: hidden;
+      border: 1px solid #f1dfd5;
+      border-radius: 5px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(247, 221, 218, .35), transparent 34%),
+        repeating-linear-gradient(0deg, rgba(157, 125, 103, .025) 0, rgba(157, 125, 103, .025) 1px, transparent 1px, transparent 5px),
+        var(--paper);
+      box-shadow: 0 8px 26px rgba(112, 78, 70, .12);
+      text-align: center;
+      opacity: .98;
+      transform: translateY(205px) scale(.96);
+      transform-origin: bottom center;
+      transition: transform 1.25s cubic-bezier(.2,.8,.2,1), opacity .55s ease, box-shadow .6s ease;
+    }
+    .letter::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(210, 160, 151, .35);
+      pointer-events: none;
+    }
+    .letter-content { position: relative; z-index: 1; }
+    .letter-kicker {
+      margin: 0 0 8px;
+      color: #c28b87;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+    .letter h2 {
+      margin: 0 0 14px;
+      color: #a96f75;
+      font: 500 34px/1.1 Georgia, "Times New Roman", serif;
+    }
+    .letter p {
+      max-width: 290px;
+      margin: 0 auto 10px;
+      color: #765d59;
+      font: 15px/1.55 Georgia, "Times New Roman", serif;
+    }
+    .letter .emphasis {
+      margin: 13px auto;
+      color: #b87980;
+      font-style: italic;
+      font-size: 17px;
+    }
+    .signature {
+      margin-top: 13px !important;
+      color: #a66e75 !important;
+      font-style: italic !important;
+    }
+    .tiny-heart { display: block; margin-top: 8px; color: #d38c96; font-size: 19px; }
+
+    .envelope {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      transform-style: preserve-3d;
+      transition: transform 1s ease .42s, opacity .7s ease 1s;
+    }
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #eab9b6, #d9959b);
+      border: 1px solid rgba(181, 119, 124, .34);
+    }
+    .envelope-flap {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 65%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(145deg, #f3cfca, #dfa5a7);
+      border-radius: 8px 8px 0 0;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform .85s cubic-bezier(.2,.7,.2,1), opacity .35s ease .65s;
+      backface-visibility: visible;
+    }
+    .envelope-pocket {
+      position: absolute;
+      z-index: 6;
+      inset: 0;
+      border-radius: 8px;
+      background: linear-gradient(152deg, transparent 49.8%, #d78f98 50%),
+                  linear-gradient(28deg, #e9b3b1 49.8%, transparent 50%);
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      border-bottom: 1px solid rgba(171, 106, 115, .24);
+    }
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 52%;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(170,92,105,.13));
+    }
+    .seal {
+      position: absolute;
+      z-index: 7;
+      left: 50%;
+      top: 48%;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #fff7f1;
+      font-size: 20px;
+      background: radial-gradient(circle at 33% 28%, #e8b3b3, #bd737e 76%);
+      border: 2px solid rgba(255,255,255,.52);
+      box-shadow: 0 4px 10px rgba(123, 68, 78, .2);
+      transform: translate(-50%, -50%);
+      transition: opacity .25s ease, transform .35s ease;
+    }
+
+    .envelope-wrap.open .letter {
+      z-index: 3;
+      opacity: 1;
+      transform: translateY(-18px) scale(1);
+      box-shadow: 0 17px 38px rgba(112, 78, 70, .15);
+      transition-delay: .18s, .18s, .18s;
+    }
+    .envelope-wrap.open .envelope {
+      transform: translateY(205px) scale(.94);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .envelope-wrap.open .envelope-flap { transform: rotateX(180deg); opacity: 0; }
+    .envelope-wrap.open .seal { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+
+    .actions {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      margin-top: -6px;
+    }
+    .open-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 11px;
+      min-width: 218px;
+      padding: 14px 23px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, #d9949b, #bd7883);
+      box-shadow: 0 9px 22px rgba(186, 117, 129, .26), inset 0 1px 0 rgba(255,255,255,.35);
+      font: 600 14px/1 "Segoe UI", system-ui, sans-serif;
+      letter-spacing: .02em;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .open-button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(186, 117, 129, .32), inset 0 1px 0 rgba(255,255,255,.35); filter: saturate(1.05); }
+    .open-button:active { transform: translateY(0) scale(.98); }
+    .open-button:focus-visible { outline: 3px solid #93646b; outline-offset: 4px; }
+    .button-icon { font-size: 17px; }
+    .hint { margin: 0; color: #ae8a84; font-size: 11px; letter-spacing: .04em; }
+
+    footer {
+      margin-top: auto;
+      padding-top: 20px;
+      color: rgba(143, 111, 105, .78);
+      font: italic 13px Georgia, "Times New Roman", serif;
+      text-align: center;
+    }
+
+    .petals { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
+    .petal {
+      position: absolute;
+      top: -24px;
+      width: 11px;
+      height: 16px;
+      border-radius: 80% 10% 80% 10%;
+      background: linear-gradient(135deg, #f4c7c7, #d98e99);
+      opacity: .78;
+      animation: fall var(--duration) linear forwards;
+      transform: rotate(var(--angle));
+    }
+    @keyframes fall {
+      0% { translate: 0 -20px; rotate: 0deg; opacity: 0; }
+      10% { opacity: .8; }
+      100% { translate: var(--drift) 105vh; rotate: 520deg; opacity: 0; }
+    }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 520px) {
+      .page { padding: 25px 14px 18px; }
+      header { margin-top: 17px; }
+      h1 { font-size: clamp(29px, 8vw, 39px); }
+      .subtitle { font-size: 14px; }
+      .scene { height: 455px; margin-top: 2px; }
+      .envelope-wrap { width: min(84vw, 350px); height: 225px; margin-top: 66px; }
+      .letter { min-height: 360px; bottom: 25px; padding: 24px 18px 20px; }
+      .letter h2 { font-size: 31px; }
+      .letter p { font-size: 14px; line-height: 1.48; }
+      .letter .emphasis { font-size: 16px; }
+      .envelope-wrap.open .letter { transform: translateY(-27px) scale(1); }
+      .envelope-wrap.open .envelope { transform: translateY(180px) scale(.9); }
+      .flower.f1 { left: 1%; top: 25%; font-size: 34px; }
+      .flower.f2 { right: 1%; top: 21%; font-size: 31px; }
+      .flower.f3 { left: 4%; bottom: 11%; font-size: 26px; }
+      .flower.f4 { right: 4%; bottom: 9%; font-size: 35px; }
+      .actions { margin-top: -10px; }
+    }
+
+    @media (max-height: 760px) and (min-width: 521px) {
+      .page { padding-top: 20px; }
+      .scene { height: 430px; }
+      .envelope-wrap { transform: scale(.9); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top-note"><span>✿</span> с самым тёплым чувством <span>✿</span></div>
+
+    <header>
+      <h1>Мамочка, это для тебя</h1>
+      <p class="subtitle">Маленькое письмо с очень большой любовью</p>
+    </header>
+
+    <section class="scene" aria-label="Праздничный конверт с поздравительной открыткой">
+      <div class="halo" aria-hidden="true"></div>
+      <span class="flower f1" aria-hidden="true">🌷</span>
+      <span class="flower f2" aria-hidden="true">🌸</span>
+      <span class="flower f3" aria-hidden="true">✿</span>
+      <span class="flower f4" aria-hidden="true">🌼</span>
+
+      <div class="envelope-wrap" id="envelope">
+        <article class="letter" aria-label="Поздравление для мамы">
+          <div class="letter-content">
+            <p class="letter-kicker">для самой родной</p>
+            <h2>Мамочка!</h2>
+            <p>С Днём матери, моя дорогая!</p>
+            <p>Спасибо тебе за твою заботу, доброту, терпение и за то, что ты всегда рядом. За тёплые слова, искреннюю поддержку и любовь, которую невозможно измерить.</p>
+            <p class="emphasis">Ты — моё тепло, мой уют и мой самый родной человек.</p>
+            <p>Желаю тебе крепкого здоровья, душевного спокойствия, побольше поводов улыбаться и исполнения самых заветных желаний.</p>
+            <p class="signature">С любовью, твой ребёнок</p>
+            <span class="tiny-heart" aria-hidden="true">♥</span>
+          </div>
+        </article>
+
+        <div class="envelope" aria-hidden="true">
+          <div class="envelope-back"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="seal">♥</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="open-button" id="openButton" type="button" aria-expanded="false" aria-controls="envelope">
+        <span class="button-icon" aria-hidden="true">✉</span>
+        <span id="buttonText">Открыть письмо</span>
+      </button>
+      <p class="hint" id="hint">Нажми на конверт — внутри кое-что особенное</p>
+    </div>
+
+    <footer>Сделано с любовью специально для тебя <span aria-hidden="true">♡</span></footer>
+  </main>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const openButton = document.getElementById('openButton');
+    const buttonText = document.getElementById('buttonText');
+    const hint = document.getElementById('hint');
+    const petals = document.getElementById('petals');
+
+    function makePetals() {
+      for (let i = 0; i < 28; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.setProperty('--duration', `${3.2 + Math.random() * 3.2}s`);
+        petal.style.setProperty('--drift', `${-90 + Math.random() * 180}px`);
+        petal.style.setProperty('--angle', `${Math.random() * 180}deg`);
+        petal.style.animationDelay = `${Math.random() * .8}s`;
+        petals.appendChild(petal);
+        petal.addEventListener('animationend', () => petal.remove(), { once: true });
+      }
+    }
+
+    function toggleLetter() {
+      const isOpen = envelope.classList.toggle('open');
+      openButton.setAttribute('aria-expanded', String(isOpen));
+      buttonText.textContent = isOpen ? 'Свернуть письмо' : 'Открыть письмо';
+      hint.textContent = isOpen ? 'Пусть эти тёплые слова останутся с тобой ♡' : 'Нажми на конверт — внутри кое-что особенное';
+      if (isOpen) makePetals();
+    }
+
+    openButton.addEventListener('click', toggleLetter);
+    envelope.addEventListener('click', (event) => {
+      if (event.target.closest('.envelope')) toggleLetter();
+    });
+  </script>
+</body>
+</html>
